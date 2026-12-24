@@ -1,0 +1,31 @@
+#nav{margin:17px 0;flex-shrink:0}
+#nav button{width:100%;margin:1px 0}
+#nav button:not(.active){color:#b5c4d1}
+#nav details{border:0;border-top:1px solid #27323e;border-radius:0;background:none;margin:5px 0;padding:0}
+#nav summary{font-size:13px;font-weight:550;color:#c5d1de;padding:11px 10px;cursor:pointer;list-style:none}
+#nav summary::-webkit-details-marker{display:none}
+#nav summary:after{content:'＋';float:right;color:#91b4b7}
+#nav details[open] summary:after{content:'−'}
+#nav summary:hover{color:#95e7d0}
+#nav details button{padding-left:18px}
+#localInfo{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.45;color:#a5c4c2;margin:0 8px;flex-shrink:0}
+#localInfo:before{content:'';background:currentColor;width:7px;height:7px;border-radius:50%;flex:none}
+#localInfo.allowed{color:#f5c58e}
+.firstSteps{max-width:1000px;margin:clamp(14px,6vh,65px) auto 0}
+.firstSteps h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;line-height:1.2;margin:0}
+.firstSteps p,.firstSteps small{font-size:14px;color:#acbcca;line-height:1.55;font-weight:400;margin:9px 0}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:29px 0 22px}
+.choices button{display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;white-space:normal;text-align:left;gap:0;border-radius:16px;border:1px solid #303e4d;background:#18212d;padding:21px;min-width:0;color:#edf3f8}
+.choices button:first-child{background:linear-gradient(135deg,#183635,#172630);border-color:#37665e}
+.choices button:hover,.choices button:focus-visible{background:#20383e;border-color:#97e5cf}
+.choices span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#99ecd4;background:#87efd014;margin-bottom:23px}
+.choices strong,.tryMap strong{font-size:16px;line-height:1.35;letter-spacing:-.25px}
+.choices small{margin-bottom:0}
+.tryMap{border-top:1px solid #293543;padding:23px 0}
+.tryMap div,.tryMap button{display:flex;align-items:center;gap:10px}
+.tryMap svg{color:#98e6d0}
+.tryMap button{padding:7px 0;color:#9cead4;background:transparent;border:0}
+.tryMap button:hover{text-decoration:underline}
+@media(max-width:940px){.choices{grid-template-columns:1fr;gap:10px;margin:20px 0}.choices button{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:15px}.choices span{grid-row:1/3;margin:0}.choices small{margin:3px 0 0}.firstSteps{margin-top:0}}
+@media(max-width:750px){#nav{margin:0;align-items:flex-start;overflow-x:auto}#nav details{flex:none;border:none;margin:0}#nav summary{white-space:nowrap;padding:8px;min-width:155px}#nav button{width:auto;white-space:nowrap}#localInfo{grid-column:1/-1;margin:0}}
+#nav>button:nth-child(9):before{display:none}

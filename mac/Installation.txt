@@ -1,0 +1,14 @@
+CORTEX Community · 2.2.3 · version de test pour Mac Apple Silicon, macOS 14 ou ultérieur
+
+Décompresse le ZIP. Glisse CORTEX Community.app dans Applications puis ouvre-la. L’application personnelle CORTEX.app peut rester en place. Python et llama.cpp sont fournis. Aucun modèle IA n'est inclus.
+
+La signature est locale (ad hoc). Cette version n’est pas notariée par Apple. Si macOS bloque son ouverture, conserve le message exact pour le diagnostic. Ne désactive pas les protections de ton Mac.
+
+Le premier écran propose les notes et la recherche sans IA. Pour tester un moteur déjà démarré, sélectionne-le et clique sur le bouton de test. Le test interroge le port local affiché, sans envoyer tes notes. Tu pourras modifier ce choix dans Réglages. Les fichiers GGUF se sélectionnent dans Assistant IA. Un téléchargement éventuel demande confirmation.
+
+Les notes sont conservées dans ~/.cortex-community, les modèles dans ~/Library/Application Support/CORTEX Community/Modeles. Le coffre SQLite n’est pas chiffré par l’application. Supprimer l’application conserve tes données.
+
+Diagnostic.command vérifie la signature et le démarrage du service sur un coffre temporaire. Exécute-le à côté de l’application décompressée ou après l’avoir copiée dans Applications. Il ne valide ni l’interface graphique ni les moteurs IA.
+
+Mise à jour depuis la session 2
+Quitte CORTEX Community puis remplace uniquement CORTEX Community.app. Ton coffre et tes réglages restent en place. Le nouveau cockpit de démarrage apparaît si le coffre est vide. Pour découvrir la démo avec un coffre déjà rempli, choisis Cartographie puis Voir un exemple. Quitter l’exemple ramène au cockpit.

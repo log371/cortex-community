@@ -1,0 +1,82 @@
+/* CORTEX 2 · Mac */
+:root{--accent:#94e7d0;--mint:#94e7d0;--line:#293645}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+aside{overflow:auto}
+nav button{padding-top:8px;padding-bottom:8px}
+nav button:last-child{color:#a7d7d0}
+@media(min-width:751px){
+ aside{padding-top:23px}
+ nav{margin:16px 0}
+ .brand{padding-bottom:21px}
+ .edition-stamp{padding-top:10px}
+ nav button:nth-child(9),nav button:nth-child(14){margin-top:19px}
+ nav button:nth-child(9):before,nav button:nth-child(14):before{top:-10px}
+ main:not(.graph-page){padding-top:24px}
+}
+.station,.footerT,.presets,.presetCard,.bookTabs,.chipStatus,.tweak,.tune label.inline,.private-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.station,.presetCard,.tweak{justify-content:space-between}
+.station{border-bottom:1px solid var(--line);margin-bottom:20px;padding:0 0 15px}
+.chipStatus,#accessState,.rag .tweak{border:0;background:transparent;padding:5px 0;color:#afbfce;font-size:13px}
+.chipStatus{color:#c2d2e1;font-weight:550}
+.chipStatus span{padding-left:12px;border-left:1px solid #354450;color:#94a9bb;font-weight:400}
+.chipStatus .symbol,.rag .tweak .symbol{color:var(--mint)}
+#accessState{padding:7px 12px;border:1px solid #30504f;background:#142725;border-radius:20px;color:#99dbc7;font-size:12px}
+#accessState:before{content:'';display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:currentColor;vertical-align:2px}
+#accessState.on{color:#ffc792;border-color:#554433;background:#28231f}
+#accessState:hover{border-color:currentColor}
+.rag .rag-grid{gap:18px}
+.rag .rag-compose{background:radial-gradient(ellipse at 0% 0%,#1b333b,#17222d 60%,#151f2a);border-color:#314a50}
+.rag .formatBar{grid-template-columns:repeat(4,1fr) 1.3fr}
+.rag .card{border-radius:16px}
+.rag .rag-settings{display:flex;flex-direction:column}
+.rag .rag-settings .detect input{width:0}
+.rag .tweak{margin-top:auto;color:#9eb3c5;width:100%;padding:17px 0 0;font-size:12px}
+.tweak span{color:var(--mint);margin-left:auto}
+.rag .prompts{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.rag .prompts .rag-example{background:linear-gradient(145deg,#172430,#141d28);border-color:#2a3847;padding:15px 16px}
+.rag .prompts .rag-example:hover{border-color:#548b87}
+.rag .prompts button:nth-child(4) span{color:#99cbff}
+.rag .prompts span{font-variant-numeric:tabular-nums}
+.rag .prompts b{font-size:15px}
+.rag .prompts button::first-line{font-size:15px}
+.rag .run button{white-space:nowrap}
+#ragStatus{font-size:13px}
+.rag .section-head button,.bookTabs button{font-size:13px;color:#b9cddd}
+#viewDocs{color:var(--mint);border:0;background:none}
+#ragOutput .rag-sources [data-use]{cursor:pointer}
+#ragOutput article:has([data-use]:not(:checked)){opacity:.64}
+.bookTabs{margin-bottom:18px}
+.bookTabs [aria-pressed=true],.presets button:hover{border-color:#43716a;color:var(--mint);background:#193436}
+.bookTabs button:last-child{margin-left:auto}
+.docNotice{max-width:90ch;line-height:1.55;color:#b6c8d6}
+.urlNote,#bookRead .urlNote{display:block;color:#a6c8d8;overflow-wrap:anywhere;user-select:text;font:12px/1.7 ui-monospace,monospace}
+#bookRead details{font-size:13px;color:#abbfd0}
+#bookRead summary{cursor:pointer}
+.tuneGrid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.tune .card{border-radius:16px;padding:23px;margin:0 0 18px}
+.tune h2{margin:0;font-size:19px;letter-spacing:-.3px}
+.tune p,.key{font-size:13px;color:#a5b6c5;line-height:1.58;margin:12px 0 0}
+.tune .presetCard{background:linear-gradient(120deg,#1b3339,#14212d);border-color:#33484e}
+.tune .presetCard p{margin:4px 0 0}
+.presets button{text-align:left;font-weight:600;font-size:14px;background:#14202b;padding:11px 16px}
+.presets small{display:block;margin-top:3px;font-size:12px;color:#9eb3c6;font-weight:400}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.fields label,.tune .inline,.private-line{font-size:13px;color:#a8bbce;min-width:0;margin:0}
+.fields select,.fields input{font-size:14px;margin:7px 0 0}
+.tune .inline input,.private-line input{width:17px;height:17px;accent-color:var(--mint);margin:0}
+.private-line{margin:12px 0 17px}
+#gauge{padding:19px;border-radius:12px;background:#0f1a24;border:1px solid #2a3846;margin-bottom:20px}
+#gauge p{margin:4px 0 0}
+.metric{font-size:25px;font-weight:600;color:var(--mint)}
+.metric small{font-size:13px;color:#bfd0de}
+.warn{color:#ffb48e}
+.meter{display:flex;overflow:hidden;background:#2c3946;border-radius:5px;margin:15px 0 0}
+.meter i{height:8px;background:#a2abbc}
+.meter i:nth-child(2){background:#84d7c2}
+.meter i:last-child{background:#b4a2ed}
+#tuneMsg{font-size:13px;color:var(--mint)}
+@media(max-width:1210px){.rag .prompts{grid-template-columns:1fr 1fr}.tuneGrid{grid-template-columns:1fr}.rag .formatBar button{font-size:11px}.rag .run small{display:none}}
+@media(max-width:1060px){.rag .formatBar button{font-size:12px}}
+@media(max-width:620px){.fields,.rag .prompts{grid-template-columns:1fr}.rag .formatBar{grid-template-columns:repeat(2,1fr)}.tune .card{padding:15px}.chipStatus{font-size:12px}.bookTabs button:last-child{margin:0}.rag .rag-actions.run{gap:6px}.rag .run button{font-size:12px}}
+
+#bookRead .technical{font:13px/1.7 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap;max-height:58vh;overflow:auto;background:#111b26;padding:16px;border-radius:10px}

@@ -1,0 +1,25 @@
+#phoneDesk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#phoneDesk .card{min-width:0;margin:0;padding:23px}
+#phoneDesk h2{margin:8px 0 15px}
+#phoneDesk p,#phoneInbox p{font-size:14px;line-height:1.55;color:#afc0d0}
+#phoneDesk .overline{color:var(--mint)}
+#phoneDesk label{display:block;color:#bbcbdc;min-width:0;font-size:14px}
+#phoneDesk select{margin-top:5px}
+#phoneDesk .phoneAI{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
+.phoneAI input{width:18px;height:18px;flex-shrink:0;accent-color:var(--mint)}
+.phoneFields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:center}
+.phoneScan{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.phoneScan div{flex:1 1 152px;min-width:0}
+.phoneQR{background:white;border-radius:12px;width:185px;max-width:100%}
+#phoneDesk code{display:block;color:var(--mint);line-height:1.65;overflow-wrap:anywhere;font-size:13px;margin:8px 0;user-select:text}
+#phoneDesk .toolbar{margin:18px 0 10px}
+#phoneDesk summary,.captureItem summary{cursor:pointer;color:var(--mint)}
+.phoneGuide{padding:16px 0;margin-bottom:12px;border-bottom:1px solid var(--line);font-size:14px}
+#phoneDesk #pairCode{letter-spacing:3px;font-size:18px}
+#phoneNotice{padding-top:14px;color:#ffca91;overflow-wrap:anywhere}
+.captureItem p{white-space:pre-wrap;overflow-wrap:anywhere}
+.captureItem small{display:block;margin:10px 0}
+#phoneState .tag{color:var(--mint)}
+@media(max-width:1120px){#phoneDesk{grid-template-columns:1fr}}
+@media(max-width:590px){.phoneFields{grid-template-columns:1fr}}
+.mobileSharing #nav [data-id="Mobile"]::after{content:"";margin-left:auto;background:#98ebd0;border-radius:50%;box-shadow:0 0 0 4px #91e9ca15;width:8px;height:8px;flex-shrink:0}

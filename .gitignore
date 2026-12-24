@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.sqlite3*
+.env
+app-reconstruite/
+.DS_Store
+.env.*
+*.pem
+*.p12
+*.key
+*.app/
+*.zip
+*.gguf
+dist/
+.cortex-community/
+reglages-v2.json

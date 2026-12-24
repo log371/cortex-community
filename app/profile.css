@@ -1,0 +1,61 @@
+.personaIntro,.personaTabs,.personaSave,.personaHead,.personaFoot,.personaButtons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.personaIntro{gap:17px;border-radius:16px;border:1px solid #33514f;background:linear-gradient(105deg,#193537,#162530);padding:20px 24px}
+.personaIntro>div:nth-child(2){flex:1 1 270px}
+.personaIntro h2,.personaEmpty h2{font-size:17px;margin:0}
+.persona p{font-size:14px;line-height:1.55;color:#b1c2cf}
+.personaIntro p{max-width:70ch;margin:5px 0 0}
+.personaBadge{width:44px;height:44px;border-radius:50%;background:#264847;display:grid;place-items:center;color:var(--mint)}
+.personaIntro button,.personaEmpty button{background:#193436;color:var(--mint);border-color:#3a605e}
+.personaTabs{margin:23px 0 14px;padding-bottom:15px;border-bottom:1px solid var(--line);gap:8px}
+.personaTabs button,.personaFoot button{font-size:13px;color:#baccd9;border:1px solid transparent;background:transparent}
+.personaTabs button[aria-pressed=true]{color:var(--mint);background:#193638;border-color:#345956}
+.personaTabs button span{font-size:12px;margin-left:7px;opacity:.8}
+.persona .personaDanger{color:#e8afa1;margin-left:auto}
+.personaTabs button:hover,.personaFoot button:hover{border-color:#526c7c}
+#personaMessage:not(:empty){font-size:14px;color:var(--mint);margin:12px 0}
+.personaBlurb{margin:12px 0 20px;max-width:86ch}
+#personaList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.personaEmpty{grid-column:1/-1;padding:52px;text-align:center;background:#15202a;border-radius:14px}
+.personaEmpty button{margin-top:20px}
+.personaCard{display:flex;flex-direction:column;align-items:stretch;padding:19px 22px 14px;border:1px solid #2d3e4c;background:#15202c;border-radius:15px;overflow-wrap:anywhere}
+.personaCard:has(input:checked){background:linear-gradient(145deg,#193136,#15202a);border-color:#5ca18d}
+.personaHead{justify-content:space-between}
+.personaOrigin{color:#adcefa;letter-spacing:.04em;font-size:12px}
+.personaOrigin.base{color:#d0bbfc}
+.personaOrigin.manual{color:var(--mint)}
+.personaHead input{width:19px;height:19px;accent-color:var(--mint);margin:0;cursor:pointer}
+.personaCard h3{margin:14px 0 7px;font-size:17px}
+.personaCard p{margin:0 0 10px;white-space:pre-wrap;line-height:1.65}
+.personaFoot{margin-top:auto}
+.personaFoot button{padding:7px 10px}
+.personaFoot button:first-child{margin-left:-10px;color:var(--mint)}
+.personaSave{position:sticky;bottom:14px;padding:13px;background:#172634fa;border:1px solid #415361;box-shadow:0 8px 26px #070d15a8;border-radius:14px;color:#a8bbce;font-size:13px;margin:16px 0;z-index:2}
+.personaSave button{font-size:14px}
+#personaApply{margin-left:auto}
+.personaDetails{margin:22px 0;color:#aabfce;font-size:14px}
+.personaDetails summary{color:var(--mint);cursor:pointer}
+#personaEditor{width:min(560px,94vw);max-height:92vh;overflow:auto;background:#17232e;color:inherit;padding:26px;border:1px solid #384b5b;border-radius:17px}
+#personaEditor h2{margin:8px 0 20px}
+#personaEditor label{display:flex;justify-content:space-between;margin:16px 0 7px}
+#personaEditor label span,#personaEditor p{font-size:13px;color:#a8bdce}
+#personaEditor textarea{font:inherit;font-size:15px;line-height:1.5;resize:vertical}
+.personaButtons{margin-top:19px;justify-content:flex-end}
+@media(max-width:980px){#personaList{grid-template-columns:1fr}}
+@media(max-width:590px){.personaIntro{padding:17px}.personaBadge,#personaPick{display:none}.personaSave{gap:5px;padding:9px}.personaSave button{font-size:12px;padding:10px 8px}.personaTabs button{padding:8px}.personaTabs .personaDanger{margin-left:0}}
+
+
+.personaBadge svg{display:block;width:26px;height:26px;min-width:0}
+.personaActions,.archiveHead,.archiveFoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.archiveHead,.archiveFoot{justify-content:space-between}
+.archiveFoot{margin-top:10px}
+.archiveHead h2{margin-bottom:0}
+#archivePicker{width:min(720px,94vw)}
+#archivePicker p,#archiveState{font-size:13px;line-height:1.55;color:#aabfce}
+#archiveState:not(:empty){color:var(--mint);margin:13px 0}
+#archiveSearch{margin-top:12px}
+#archiveRows{max-height:42vh;overflow:auto;overscroll-behavior:contain}
+#archiveRows button{width:100%;margin-bottom:8px;display:grid;grid-template-columns:1fr;text-align:left;background:#101b25;border-color:#323f50;gap:6px;line-height:1.5;overflow-wrap:anywhere;font-size:14px}
+#archiveRows button:hover{border-color:var(--mint);background:#1b3037}
+#archiveRows button span{font-size:13px;color:#b1c2cf}
+@media(max-width:600px){.personaActions button{font-size:13px;padding:8px 10px}.personaActions{gap:7px}}
+

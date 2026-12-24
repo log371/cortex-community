@@ -1,0 +1,18 @@
+.obsExport{background:linear-gradient(120deg,#1d2636,#151e2a 66%);border-color:#34415a}
+.obsExport .overline{color:#c7c2fb;margin-bottom:8px}
+.obsExport h2{margin-top:0}
+.obsExport p,.obsExport small{max-width:79ch;line-height:1.55;color:#bbcbd8}
+.obsControls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.obsControls label{flex:1;min-width:0;margin:0;font-size:13px;color:#c5d6e0}
+.obsControls select{margin:7px 0 0;width:100%;font-size:14px}
+.obsControls button{flex:none;color:#dae4fc;background:#293953;border-color:#485c7f}
+.obsControls button:disabled{opacity:.55}
+.obsExport .obsCheck{display:flex;gap:9px;align-items:center;font-size:13px;color:#c5d6e0;margin:16px 0}
+.obsCheck input{width:17px;height:17px;margin:0;accent-color:var(--mint);flex:none}
+.obsExport details{border-top:1px solid var(--line);margin:16px 0 12px;padding-top:13px;color:var(--muted)}
+.obsExport summary{cursor:pointer;color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums}
+.obsExport ul{max-height:182px;overflow:auto;line-height:1.7;overflow-wrap:anywhere;padding-left:22px;font-size:13px}
+.obsExport small{display:block;color:#a9bdca}
+#obsStatus:empty{display:none}
+#obsStatus:not(:empty){font-size:13px;margin:14px 0 0;color:var(--mint)}
+@media(max-width:670px){.obsControls{align-items:stretch;flex-direction:column}}

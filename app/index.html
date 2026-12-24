@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'nonce-__NONCE__'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>CORTEX Community — mémoire locale</title>
+    <link rel="stylesheet" href="/graph.css">
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101419;
+        --panel: #192129;
+        --line: #303b45;
+        --text: #e8eef0;
+        --muted: #9baeb9;
+        --accent: #94dfc5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+      }
+      aside {
+        width: 242px;
+        position: fixed;
+        inset: 0 auto 0 0;
+        background: #141b22;
+        border-right: 1px solid var(--line);
+        padding: 24px 16px;
+        overflow: auto;
+      }
+      main {
+        margin-left: 242px;
+        padding: 35px;
+        max-width: 1450px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      .brand {
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        color: var(--accent);
+      }
+      nav {
+        margin: 25px 0;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: #26343e;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      button:hover,
+      button.active {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      nav button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border-color: transparent;
+        margin: 3px 0;
+      }
+      button.primary {
+        background: var(--accent);
+        color: #11251f;
+        font-weight: 700;
+        border: 0;
+      }
+      input,
+      textarea,
+      select {
+        background: #101820;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 10px;
+        width: 100%;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      label {
+        display: block;
+        margin: 10px 0 4px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .grid .card {
+        margin: 0;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      .toolbar input {
+        flex: 1;
+        min-width: 170px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        border: 1px solid var(--line);
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin: 3px 4px 3px 0;
+        color: var(--accent);
+      }
+      .num {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .hero {
+        border-left: 3px solid var(--accent);
+        padding: 20px;
+        background: #1a2c2d;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+      .item {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: start;
+      }
+      .row > * {
+        min-width: 0;
+      }
+      dialog {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        width: min(680px, 95vw);
+        max-height: 90vh;
+        overflow: auto;
+        padding: 24px;
+      }
+      dialog::backdrop {
+        background: #000a;
+      }
+      a {
+        color: var(--accent);
+      }
+      .notice {
+        color: #e5c181;
+      }
+      .graph {
+        overflow: auto;
+      }
+      .graph svg {
+        min-width: 600px;
+        width: 100%;
+        height: auto;
+      }
+      svg text {
+        fill: var(--text);
+        font-size: 12px;
+        pointer-events: none;
+      }
+      svg g {
+        cursor: pointer;
+      }
+      svg g:hover rect {
+        stroke: var(--accent);
+        stroke-width: 2;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 18px 0;
+      }
+      @media (max-width: 750px) {
+        aside {
+          position: static;
+          width: auto;
+          padding: 15px;
+        }
+        nav {
+          display: flex;
+          overflow: auto;
+          margin: 8px 0;
+        }
+        nav button {
+          white-space: nowrap;
+          width: auto;
+        }
+        main {
+          margin: 0;
+          padding: 16px;
+        }
+        h1 {
+          font-size: 27px;
+        }
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      button.subtle {
+        background: transparent;
+        font-size: 13px;
+        margin-top: 14px;
+      }
+      .hint {
+        font-size: 13px;
+        margin: 8px 0;
+      }
+      .memory-actions {
+        justify-content: flex-end;
+      }
+      .memory-actions > .tag {
+        margin-right: auto;
+      }
+      .search-panel > label {
+        margin-top: 0;
+      }
+      .search-panel > input {
+        font-size: 17px;
+        padding: 14px;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .filters label {
+        font-size: 13px;
+      }
+      .search-card h2 {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+      }
+      .search-excerpt {
+        margin-top: 12px;
+        color: #c6d5dc;
+      }
+      .result-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .source-line {
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+      .empty {
+        text-align: center;
+        padding: 35px;
+      }
+      .eyebrow {
+        display: block;
+        color: var(--accent);
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .drop-zone {
+        border: 1px dashed #527267;
+        border-radius: 10px;
+        text-align: center;
+        padding: 28px 16px;
+        margin-top: 18px;
+        background: #142522;
+      }
+      .drop-zone.dragging {
+        border: 2px solid var(--accent);
+        background: #213e34;
+      }
+      .drop-zone small {
+        display: block;
+      }
+      .import-intro {
+        padding: 26px;
+      }
+      .import-review {
+        margin: 28px 0;
+      }
+      .document-preview > .row {
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .check-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .check-label input {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: var(--accent);
+      }
+      details {
+        margin-top: 15px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+        font-size: 14px;
+      }
+      .document-text {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-height: 280px;
+        overflow: auto;
+        background: var(--bg);
+        border-radius: 8px;
+        padding: 16px;
+        font:
+          14px/1.7 system-ui,
+          sans-serif;
+      }
+      .success {
+        border-color: #527267;
+        background: #1a3028;
+      }
+      .success button {
+        margin-left: 8px;
+      }
+      #searchSummary {
+        font-size: 14px;
+      }
+      #results[aria-busy="true"] {
+        opacity: 0.65;
+      }
+      .search-card .row > button {
+        flex-shrink: 0;
+      }
+      nav button.active {
+        background: #20332f;
+      }
+      @media (max-width: 750px) {
+        .filters {
+          grid-template-columns: 1fr;
+        }
+        .memory-actions {
+          justify-content: flex-start;
+        }
+        .memory-actions > .tag {
+          width: 100%;
+        }
+        .import-intro {
+          padding: 20px;
+        }
+        .document-preview .row {
+          display: block;
+        }
+        .document-preview .row > .tag {
+          margin-top: 10px;
+        }
+        .brand {
+          font-size: 23px;
+        }
+        .search-card h2 {
+          font-size: 17px;
+        }
+      }
+      .library-panel {display:flex;align-items:center;gap:24px;margin-top:20px;border-color:#416358;background:#192a27}
+      .library-panel>div{flex:1;min-width:0}.library-panel h2{font-size:18px}.library-panel p{font-size:13px;margin:6px 0}.library-panel small{font-size:11px}
+      .library-panel>button{flex-shrink:0}.library-note{display:flex;gap:12px;align-items:center;color:#95aba7;font-size:12px;flex-wrap:wrap;margin-top:14px}
+      @media(max-width:750px){.library-panel{display:block}.library-panel>button{margin-top:16px;width:100%}.library-note{gap:4px}}
+    </style>
+  <link rel="stylesheet" href="/edition.css"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/v2.css"><link rel="stylesheet" href="/vault.css"><link rel="stylesheet" href="/bridge.css"><link rel="stylesheet" href="/profile.css"><link rel="stylesheet" href="/hub.css"><link rel="stylesheet" href="/local.css"><link rel="stylesheet" href="/phone.css"><link rel="stylesheet" href="/community.css"></head>
+  <body spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off">
+    <div id="splash" aria-label="Ouverture de CORTEX"><div class="halo"><svg class="symbol" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12 18 5 31 12 31 25 18 32 6 25zM6 12l12 7 13-7M18 19v13M18 5v14L6 25M18 19l13 6"/></g><g fill="currentColor"><circle cx="18" cy="19" r="4"/><circle cx="6" cy="12" r="3"/><circle cx="31" cy="12" r="3"/><circle cx="18" cy="32" r="3"/></g></svg></div><b>CORTEX 2</b><span>Community  ·  Mémoire locale</span><i></i></div>
+    <aside>
+      <div class="brand"><svg class="symbol" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12 18 5 31 12 31 25 18 32 6 25zM6 12l12 7 13-7M18 19v13M18 5v14L6 25M18 19l13 6"/></g><g fill="currentColor"><circle cx="18" cy="19" r="4"/><circle cx="6" cy="12" r="3"/><circle cx="31" cy="12" r="3"/><circle cx="18" cy="32" r="3"/></g></svg>CORTEX</div>
+      <button id="quick" class="primary">＋ Nouvelle note</button>
+      <div id="localInfo" role="status">Coffre local · Vérification…</div><nav id="nav" aria-label="Navigation principale"></nav>
+      <div class="edition-stamp">CORTEX &nbsp; / &nbsp; 2.2.3</div>
+      <p id="status" role="status" class="muted" style="font-size: 12px">
+        Connexion au coffre local…
+      </p>
+    </aside>
+    <main id="main"></main>
+    <dialog id="editor">
+      <form id="editForm">
+        <h2 id="editTitle">Nouvelle entrée</h2>
+        <label for="fTitle">Titre</label
+        ><input id="fTitle" required maxlength="160" /><label for="fType"
+          >Type</label
+        ><select id="fType"></select
+        ><label for="fDomain">Domaine</label
+        ><select id="fDomain"></select
+        ><label for="fState">État / niveau de preuve</label
+        ><select id="fState"></select
+        ><label for="fBody">Contenu / raisonnement</label
+        ><textarea id="fBody" required maxlength="100000"></textarea
+        ><label for="fSource">Source ou origine à la création</label
+        ><textarea rows="2" id="fSource"></textarea><label class="private-line"><input id="fPrivate" type="checkbox"> Exclure cette note du RAG et de Réflexion IA</label><div id="editorRef"></div><label for="fNext"
+          >Prochaine action (facultatif)</label
+        ><input id="fNext" /><label for="fLinks"
+          >Liens vers d'autres entrées (sélection multiple)</label
+        ><select id="fLinks" multiple size="5"></select>
+        <div class="toolbar">
+          <button type="submit" class="primary">Enregistrer</button
+          ><button type="button" id="cancel">Annuler</button>
+        </div>
+      </form>
+    </dialog>
+    <input
+      type="file"
+      id="importFile"
+      accept="application/json,.json"
+      hidden
+    /><input
+      type="file"
+      id="documentsFile"
+      accept=".txt,.md,.markdown,.docx,.csv,.tsv,.jsonl,.srt,.vtt,.html,.htm"
+      multiple
+      hidden
+    />
+    <script src="/community.js"></script><script src="/welcome.js"></script>
+    <script src="/vendor/d3.v7.min.js"></script>
+    <script src="/edition.js"></script><script src="/suggestions.js"></script><script src="/vault.js"></script><script src="/v2.js"></script><script src="/profile.js"></script><script src="/bridge.js"></script><script src="/hub.js"></script><script src="/local.js"></script><script src="/phone.js"></script><script src="/rag.js"></script><script src="/graph.js"></script>
+    <script nonce="__NONCE__">
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const types = [
+        "Vision",
+        "Projet",
+        "Hypothèse",
+        "Connaissance",
+        "Observation",
+        "Décision",
+        "Question",
+        "Contradiction",
+        "Action",
+      ];
+      const domains = [
+        "IA locale",
+        "Cybersécurité",
+        "Souveraineté",
+        "Société",
+        "Carrière",
+        "Créativité",
+        "Matériel",
+        "Vie personnelle",
+        "Transversal",
+      ];
+      const states = [
+        "À examiner",
+        "Hypothèse",
+        "À tester",
+        "En cours",
+        "Confirmé par moi",
+        "Vérifié par source",
+        "En veille",
+        "Archivé",
+      ];
+      const TOKEN = "__CORTEX_TOKEN__";
+      let db = { version: 1, entries: [], focus: [], profile: [] },
+        revision = 0,
+        queue = Promise.resolve(),
+        blocked = false;
+      let libraryData = null, libraryMessage = "";
+      async function api(path, body) {
+        let r = await fetch("/api/" + path, {
+          method: body === undefined ? "GET" : "POST",
+          headers: {
+            "X-Cortex-Token": TOKEN,
+            "Content-Type": "application/json",
+          },
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        });
+        let d = await r.json();
+        if (!r.ok) {
+          let error = Error(d.error || "Erreur locale");
+          error.status = r.status;
+          throw error;
+        }
+        return d;
+      }
+      function status(t) {
+        $("status").textContent = t;
+      }
+      async function boot() {
+        try {
+          let r = await api("memory");
+          revision = r.revision;
+          db = r.data || { version: 1, entries: [], focus: [], profile: [] };
+          try { libraryData = (await api("library")).data; } catch { libraryMessage = "Corpus indisponible."; }
+          status("Mémoire locale · révision " + revision);
+          render();
+        } catch (e) {
+          blocked = true;
+          status("Coffre inaccessible : " + e.message);
+          render();
+        }
+      }
+      let locateId = null;
+      const desktop=window.webkit?.messageHandlers?.desktop;
+      let page = location.search.includes('rag=1') ? "Assistant IA" : "Cockpit",
+        query = "",
+        filter = "Tous",
+        editing = null;
+      let domainFilter = "Tous",
+        stateFilter = "Tous",
+        searchOffset = 0,
+        searchSequence = 0,
+        searchTimer;
+      const searchLimit = 25;
+      let documentBatch = { documents: [], errors: [] },
+        documentLoading = false,
+        pdfPending = false,
+        importCommitting = false,
+        documentMessage = "",
+        documentError = "",
+        documentType = "Connaissance",
+        documentDomain = "Transversal";
+      const pages = [
+        "Cockpit",
+        "Cartographie",
+        "Assistant IA",
+        ...(desktop?["Mobile"]:[]),
+        "Mon profil",
+        "Mémoire",
+        "Carnet",
+        "Références",
+        "Importer",
+        "Projets",
+        "Laboratoire",
+        "Décisions",
+        "Revue",
+        "Radar",
+        "Réflexion IA",
+        "Sauvegarde",
+        "Réglages",
+      ];
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const opt = (arr, v) =>
+        arr
+          .map((x) => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`)
+          .join("");
+      const date = () => new Date().toISOString().slice(0, 10);
+      function save() {
+        let snapshot = JSON.parse(JSON.stringify(db));
+        queue = queue
+          .then(async () => {
+            if (blocked) throw Error("Sauvegarde bloquée");
+            status("Sauvegarde en cours…");
+            let r = await api("memory", { revision, data: snapshot });
+            revision = r.revision;
+            status("Mémoire locale · révision " + revision);
+          })
+          .catch((e) => {
+            blocked = true;
+            status("NON SAUVEGARDÉ : " + e.message);
+            alert(
+              "Sauvegarde bloquée : " +
+                e.message +
+                " Exporte immédiatement ton JSON avant de recharger.",
+            );
+          });
+        return queue;
+      }
+      function button(label, act, id = "") {
+        return `<button data-act="${act}" data-id="${esc(id)}">${esc(label)}</button>`;
+      }
+      function entry(id) {
+        return db.entries.find((x) => x.id === id);
+      }
+      function tags(e) {
+        return `<span class="tag kind">${esc(noteOrigin(e))}</span><span class="tag">${esc(e.type)}</span><span class="tag">${esc(e.domain)}</span><span class="tag">${esc(e.state)}</span>`;
+      }
+      function card(e) {
+        return `<article class="card"><div class="row"><h3>${esc(e.title)}</h3>${button("Ouvrir", "edit", e.id)}</div>${tags(e)}<p class="item">${esc(e.body)}</p>${e.next ? `<p><b>Prochaine action :</b> ${esc(e.next)}</p>` : ""}${e.source ? `<small>Origine · ${esc(sourceLine(e))}</small>` : ""}${reading(e)}<div class="toolbar">${noteLink(e)}${(e.links || []).map((id) => (entry(id) ? button("↗ " + entry(id).title, "edit", id) : "")).join("")}${e.type === "Projet" ? button(db.focus.includes(e.id) ? "Retirer des priorités" : "Définir comme priorité", "focus", e.id) : ""}</div></article>`;
+      }
+      function head(title, subtitle) {
+        return `<h1>${title}</h1><p class="muted">${subtitle}</p>`;
+      }
+      function render() {
+        CortexGraph.destroy();
+        DemoGraph.destroy();
+        originals = new Map((libraryData?.entries || []).map(e=>[e.id,e]));
+        $("main").classList.toggle("graph-page", page === "Cartographie" || page === "Exemple");
+        const expanded=Array.from(document.querySelectorAll('#nav details[open]'),d=>d.dataset.group);
+        $("nav").innerHTML=Community.navigation(pages,page,expanded);
+        let html = "";
+        const active = db.entries.filter((e) => e.state !== "Archivé");
+        if (page === "Cockpit") {
+          html = blocked ? '<h1>Coffre inaccessible</h1><p>Vérifie le message dans la barre latérale avant de continuer.</p>' : db.entries.length ? cockpit(active) : Community.start();
+        } else if (page === "Exemple") {
+          html = '<div class="page-head"><div><h1>Jardin partagé</h1><p>Exemple fictif · Clique sur une note pour explorer ses liens.</p></div><button class="primary" data-act="page" data-id="Cockpit">Quitter l’exemple</button></div>'+DemoGraph.markup();
+        } else if (page === "Assistant IA") {
+          html = Rag.page(active);
+        } else if (page === "Mobile" && desktop) {
+          html=Mobile.page();
+        } else if (page === "Mon profil") {
+          html=Profile.page();
+        } else if (page === "Réglages") {
+          html = V2.panel();
+        } else if (page === "Carnet") {
+          html = Rag.book();
+        } else if (page === "Références") {
+          html = referencePage(active);
+        } else if (page === "Mémoire") {
+          html = memoryPage();
+        } else if (page === "Importer") {
+          html = importPage();
+        } else if (page === "Cartographie") {
+          html = '<div class="page-head"><h1>Cartographie</h1><button data-act="page" data-id="Exemple">Voir un exemple</button>' + libraryPanel(true) + '</div>' + CortexGraph.markup();
+        } else if (page === "Projets") {
+          html =
+            head(
+              "Projets",
+              "Deux priorités maximum. Les autres restent accessibles.",
+            ) +
+            `<button data-act="newproject" class="primary">Ajouter un projet</button><hr>` +
+            active
+              .filter((e) => e.type === "Projet")
+              .map(card)
+              .join("");
+        } else if (page === "Laboratoire") {
+          html =
+            head(
+              "Laboratoire",
+              "Sépare les observations, les questions et les hypothèses des résultats établis.",
+            ) +
+            `<div class="toolbar"><button data-act="newhyp" class="primary">Nouvelle hypothèse</button></div>` +
+            active
+              .filter((e) =>
+                [
+                  "Hypothèse",
+                  "Observation",
+                  "Question",
+                  "Connaissance",
+                  "Contradiction",
+                ].includes(e.type),
+              )
+              .map(card)
+              .join("");
+        } else if (page === "Décisions") {
+          html =
+            head(
+              "Décisions",
+              "Conserve le contexte, les raisons, les alternatives et la condition de révision.",
+            ) +
+            `<button data-act="newdecision" class="primary">Consigner une décision</button><hr>` +
+            active
+              .filter((e) => ["Décision", "Action"].includes(e.type))
+              .map(card)
+              .join("");
+        } else if (page === "Revue") {
+          html =
+            head(
+              "Revue",
+              "Qu’ai-je construit ? Qu’ai-je compris ? Que puis-je démontrer ?",
+            ) +
+            `<div class="card"><h2>À clarifier ou tester</h2>${active
+              .filter((e) =>
+                ["À examiner", "Hypothèse", "À tester"].includes(e.state),
+              )
+              .map(
+                (e) =>
+                  `<div class="toolbar">${button(e.title, "edit", e.id)} <small>${esc(e.next)}</small></div>`,
+              )
+              .join(
+                "",
+              )}</div><div class="card"><h2>Questions de contrôle</h2><p>Quelle preuve pourrait me faire changer d’avis ?<br>Cette découverte change-t-elle une décision ?<br>Quelle est la prochaine expérience la moins coûteuse ?<br>Que dois-je laisser en veille ?</p><button data-act="newreview">Consigner ma revue</button></div>`;
+        } else if (page === "Radar") {
+          html =
+            head(
+              "Radar des ruptures",
+              "Une idée ne devient prioritaire que si elle change une capacité, une décision ou un coût.",
+            ) +
+            `<div class="hero"><h2>Insister sans s’éparpiller</h2><p>Qu’est-ce qui change ? Quelles preuves ? Quelle expérience minimale ? Qu’est-ce qui invaliderait l’hypothèse ?</p><button class="primary" data-act="radarnew">Capturer un signal</button></div>` +
+            active
+              .filter((e) =>
+                ["Observation", "Hypothèse", "Contradiction"].includes(e.type),
+              )
+              .map(card)
+              .join("");
+        } else if (page === "Réflexion IA") {
+          html =
+            head(
+              "Réflexion IA locale",
+              "Un contradicteur, pas un arbitre. Choisis explicitement les notes transmises au moteur local.",
+            ) +
+            `<div class="card"><label for="engine">Moteur local</label><select id="engine">${V2.engineOptions()}</select>${V2.keyField()}<div class="toolbar"><button data-act="models">Détecter les modèles</button></div><label for="model">Modèle</label><input id="model" placeholder="Nom exact du modèle" list="reflectionModels" maxlength="300" autocomplete="off"><datalist id="reflectionModels"></datalist><label for="context">Notes à transmettre (Ctrl/Cmd + clic pour plusieurs)</label><select id="context" multiple size="8">${active.filter(e=>!e.private).map((e) => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join("")}</select><label for="depth">Longueur maximale</label><select id="depth"><option value="short">1 024 tokens</option><option value="deep" selected>4 096 tokens</option><option value="report">8 192 tokens</option><option value="long">16 384 tokens</option></select><label for="question">Question</label><textarea id="question" placeholder="Qu’est-ce qui pourrait invalider cette hypothèse ?"></textarea><div class="toolbar"><button data-act="reflect" class="primary">Analyser localement</button><button data-act="keepreflection">Conserver comme hypothèse</button></div><p id="reflectionstatus" class="muted" role="status"></p><pre id="answer" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre></div><div class="card">Les réponses IA sont non vérifiées. Le moteur reçoit uniquement les notes sélectionnées et la question. Vérifie que le moteur local lui-même n’utilise aucun service distant.</div>`;
+        } else {
+          html =
+            head(
+              "Sauvegarde et maîtrise",
+              "Tes données restent dans une base SQLite locale. Elles ne sont ni chiffrées ni synchronisées.",
+            ) +
+            Vault.html() + Bridge.html() + libraryPanel(false) +
+            `<div class="card"><h2>Exporter / importer</h2><p>Le JSON et le Markdown sont en clair et incluent les notes exclues du RAG. Le JSON inclut aussi le profil enregistré. Le JSON peut remplacer le coffre après confirmation. Privilégie la sauvegarde chiffrée.</p><div class="toolbar"><button data-act="export">Exporter JSON</button><button data-act="import">Importer JSON</button><button data-act="markdown">Exporter Markdown</button></div></div><div class="card"><h2>Contrôle</h2><p>Le serveur écoute uniquement sur 127.0.0.1. Les moteurs IA sont facultatifs. Les notes de démonstration sont séparées du coffre.</p><button data-act="history">Afficher les versions précédentes</button><div id="history"></div><button data-act="clear">Vider la mémoire active (les versions restent récupérables)</button></div>`;
+        }
+        $("main").innerHTML = html;
+        if (page === "Assistant IA") Rag.mount();
+        if (page === "Mobile"&&desktop) Mobile.mount();
+        if (page === "Importer") Collection.mount();
+        if (page === "Carnet") Rag.openBook();
+        if (page === "Sauvegarde") { Vault.mount(); Bridge.mount(); }
+        if (page === "Réglages") V2.mount();
+        if (page === "Mon profil") Profile.mount();
+        if (page === "Réflexion IA") {
+          $("engine").onchange=()=>{
+            const engine=$("engine").value,mlx=engine==="mlx";
+            $("model").readOnly=mlx;
+            $("model").value=mlx?"default_model":V2.config.favorites[engine]||"";
+            $("reflectionModels").replaceChildren();
+            $("reflectionstatus").textContent="";
+            document.querySelector(".sessionKey").value="";
+          };
+          $("engine").onchange();
+        }
+        if(page==="Exemple")DemoGraph.mount({container:$("main"),entries:Community.sample(),onEdit:()=>{},locateId:"demo-0"});
+        if (page === "Mémoire") results();
+        if (page === "Cartographie") {
+          CortexGraph.mount({container: $("main"), entries: db.entries, onEdit: edit, locateId});
+          locateId = null;
+        }
+        if (matchMedia('(max-width:750px)').matches) document.querySelector('#nav .active')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      }
+      function edit(id, type = "Observation", body = "") {
+        editing = id || null;
+        let e = entry(id) || {
+          title: "",
+          type,
+          domain: "Transversal",
+          state: "À examiner",
+          body,
+          source: "",
+          next: "",
+          links: [],
+        };
+        $("editTitle").textContent = id
+          ? "Modifier une entrée"
+          : "Capturer une pensée";
+        $("fPrivate").checked=!!e.private;
+        $("fTitle").value = e.title;
+        $("fType").innerHTML = opt(types, e.type);
+        $("fDomain").innerHTML = opt(domains, e.domain);
+        $("fState").innerHTML = opt(states, e.state);
+        $("fBody").value = e.body;
+        $("fSource").value = e.source || "";
+        const updateRef = () => { $("editorRef").innerHTML=reading({...e,title:$("fTitle").value,body:$("fBody").value}); };
+        $("fBody").oninput=$("fTitle").oninput=updateRef;
+        updateRef();
+        $("fNext").value = e.next || "";
+        $("fLinks").innerHTML = db.entries
+          .filter((x) => x.id !== id)
+          .map(
+            (x) =>
+              `<option value="${esc(x.id)}" ${e.links.includes(x.id) ? "selected" : ""}>${esc(x.title)}</option>`,
+          )
+          .join("");
+        let del = $("deleteEntry");
+        if (del) del.remove();
+        if (id) {
+          let b = document.createElement("button");
+          b.type = "button";
+          b.id = "deleteEntry";
+          b.textContent = "Supprimer";
+          b.onclick = () => {
+            if (confirm("Supprimer cette entrée et ses liens ?")) {
+              db.entries = db.entries.filter((x) => x.id !== id);
+              db.entries.forEach(
+                (x) => (x.links = x.links.filter((y) => y !== id)),
+              );
+              db.focus = db.focus.filter((x) => x !== id);
+              save();
+              $("editor").close();
+              render();
+            }
+          };
+          $("editForm").lastElementChild.append(b);
+        }
+        $("editor").showModal();
+      }
+      $("editForm").onsubmit = (e) => {
+        e.preventDefault();
+        let old = entry(editing);
+        let item = {
+          id: editing || crypto.randomUUID(),
+          ...($("fPrivate").checked ? {private:true} : {}),
+          title: $("fTitle").value.trim(),
+          type: $("fType").value,
+          domain: $("fDomain").value,
+          state: $("fState").value,
+          body: $("fBody").value.trim(),
+          source: $("fSource").value,
+          next: $("fNext").value,
+          links: [...$("fLinks").selectedOptions].map((x) => x.value),
+          created: old?.created || date(),
+          updated: date(),
+        };
+        if (!item.title || !item.body) return;
+        if (old)
+          db.entries = db.entries.map((x) => (x.id === editing ? item : x));
+        else db.entries.push(item);
+        db.focus = db.focus.filter((id) => entry(id)?.type === "Projet");
+        save();
+        $("editor").close();
+        render();
+      };
+      $("cancel").onclick = () => $("editor").close();
+      $("quick").onclick = () => edit();
+      function download(name, content, type) {
+        if(desktop){ desktop.postMessage({mode:"save",name,text:content});return; }
+        let a = document.createElement("a");
+        let u = URL.createObjectURL(new Blob([content], { type }));
+        a.href = u;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1000);
+      }
+      async function act(a, id) {
+        if (importCommitting) return;
+        switch (a) {
+          case "asknote":
+            if(entry(id)?.private){alert("Note exclue du RAG. Tu peux modifier cette préférence dans la note.");break;}
+            Rag.anchor(id); page="Assistant IA"; render(); window.scrollTo(0,0); break;
+          case "locate":
+            locateId=id; page="Cartographie";render();window.scrollTo(0,0);break;
+          case "enrichlibrary":
+            await addLibrary();
+            break;
+          case "documents":
+            page = "Importer";
+            render();
+            break;
+          case "pickdocuments":
+            $("documentsFile").click();
+            break;
+          case "pickpdf":
+            if (!desktop || documentLoading || page !== "Importer") break;
+            pdfPending = documentLoading = true;
+            render();
+            try {
+              desktop.postMessage({mode:"pdf"});
+            } catch {
+              finishPDF(null, "Impossible d’ouvrir le sélecteur de PDF sur ce Mac.");
+            }
+            break;
+          case "commitdocuments":
+            await commitDocuments();
+            break;
+          case "resetdocuments":
+            documentBatch = { documents: [], errors: [] };
+            documentError = "";
+            documentMessage = "";
+            render();
+            break;
+          case "resetsearch":
+            query = "";
+            filter = domainFilter = stateFilter = "Tous";
+            searchOffset = 0;
+            render();
+            break;
+          case "searchprev":
+            searchOffset = Math.max(0, searchOffset - searchLimit);
+            results();
+            break;
+          case "searchnext":
+            searchOffset += searchLimit;
+            results();
+            break;
+          case "radarnew":
+            edit(
+              null,
+              "Observation",
+              "Signal :\nSource :\nCapacité nouvelle :\nPreuve disponible :\nExpérience minimale :\nCondition d’abandon :",
+            );
+            break;
+          case "models": {
+            let out = $("reflectionstatus");
+            out.textContent = "Recherche…";
+            try {
+              const engine=$("engine").value;
+              if(engine==="mlx"){out.textContent="Alias du serveur MLX LM · default_model";break;}
+              if(!await V2.permit(engine)){out.textContent="Détection annulée.";break;}
+              let r = await api("models", {engine});
+              if(!out.isConnected||engine!==$("engine").value)break;
+              $("reflectionModels").innerHTML=opt(r.models,'');
+              out.textContent = r.models.length ? r.models.length+" modèle(s) · Sélectionne un identifiant.":"Aucun modèle chargé";
+              if (r.models.length&&!$("model").value) $("model").value = r.models[0];
+            } catch (e) {
+              out.textContent = e.message;
+            }
+            break;
+          }
+          case "reflect": {
+            let out = $("reflectionstatus"),
+              answer = $("answer"),
+              ids = [...$("context").selectedOptions].map((x) => x.value),
+              q = $("question").value.trim(),
+              context = ids
+                .map(entry)
+                .filter(Boolean)
+                .map((e) => e.title + " [" + e.state + "]\n" + e.body)
+                .join("\n\n");
+            if (!context || !q || !$("model").value.trim()) {
+              out.textContent =
+                "Sélectionne les notes, le modèle et une question.";
+              break;
+            }
+            if (context.length > 24000) {
+              out.textContent =
+                "Contexte trop long : sélectionne moins de notes.";
+              break;
+            }
+            out.textContent = "Inférence locale en cours…";
+            answer.textContent = "";
+            try {
+              const params={engine:$("engine").value,model:$("model").value.trim(),format:$("depth").value,question:q,ids,revision};
+              if(!await V2.permit(params.engine)||!out.isConnected||params.engine!==$("engine").value){out.textContent="Envoi annulé.";break;}
+              let r = await api("reflect",params);
+              answer.textContent = r.answer;
+              out.textContent = r.warning || "Réponse non vérifiée.";
+            } catch (e) {
+              out.textContent = e.message;
+            }
+            break;
+          }
+          case "keepreflection":
+            if ($("answer").textContent)
+              edit(
+                null,
+                "Hypothèse",
+                "Question : " +
+                  $("question").value +
+                  "\n\nRéponse IA non vérifiée :\n" +
+                  $("answer").textContent,
+              );
+            break;
+          case "history": {
+            try {
+              let r = await api("history");
+              $("history").innerHTML =
+                r.history
+                  .map(
+                    (x) =>
+                      `<div class="toolbar">Révision ${x.revision} · ${esc(x.date)} ${button("Exporter", "historyexport", String(x.revision))} ${button("Restaurer", "historyrestore", String(x.revision))}</div>`,
+                  )
+                  .join("") || "Aucune version précédente.";
+            } catch (e) {
+              alert(e.message);
+            }
+            break;
+          }
+          case "historyexport":
+          case "historyrestore": {
+            try {
+              let r = await api("history/" + id);
+              if (a === "historyexport")
+                download(
+                  "cortex-revision-" + id + ".json",
+                  JSON.stringify(r.data, null, 2),
+                  "application/json",
+                );
+              else if (
+                confirm(
+                  "Restaurer cette version ? La mémoire actuelle sera conservée dans l’historique.",
+                )
+              ) {
+                db = r.data;
+                save();
+                render();
+              }
+            } catch (e) {
+              alert(e.message);
+            }
+            break;
+          }
+          case "page":
+            page = id;
+            render();
+            $("main").scrollTop=0;window.scrollTo(0,0);
+            break;
+          case "edit":
+            edit(id);
+            break;
+          case "new":
+            edit();
+            break;
+          case "newproject":
+            edit(null, "Projet");
+            break;
+          case "newhyp":
+            edit(null, "Hypothèse");
+            break;
+          case "newdecision":
+            edit(
+              null,
+              "Décision",
+              "Contexte :\nOptions envisagées :\nRaison :\nCondition de révision :",
+            );
+            break;
+          case "newreview":
+            edit(
+              null,
+              "Observation",
+              "Construit :\nCompris :\nDémontrable :\nÀ revoir :",
+            );
+            break;
+          case "focus":
+            if (db.focus.includes(id))
+              db.focus = db.focus.filter((x) => x !== id);
+            else if (db.focus.length >= 2) {
+              alert("Retire d’abord un projet des priorités.");
+              return;
+            } else db.focus.push(id);
+            save();
+            render();
+            break;
+          case "export":
+            download(
+              "cortex-" + date() + ".json",
+              JSON.stringify(db, null, 2),
+              "application/json",
+            );
+            break;
+          case "markdown":
+            download(
+              "cortex-" + date() + ".md",
+              db.entries
+                .map(
+                  (e) =>
+                    `# ${e.title}\n${e.type} | ${e.domain} | ${e.state}\n\n${e.body}\n\nOrigine : ${e.source}\nAction : ${e.next}\nLiens : ${e.links.map((id) => entry(id)?.title || id).join(", ")}`,
+                )
+                .join("\n\n---\n\n"),
+              "text/markdown",
+            );
+            break;
+          case "import":
+            $("importFile").click();
+            break;
+          case "clear":
+            if (
+              confirm(
+                "Effacer la mémoire locale ? Exporte-la avant si nécessaire.",
+              )
+            ) {
+              db = { version: 1, entries: [], focus: [],profile:[] };
+              save();
+              render();
+            }
+            break;
+        }
+      }
+      document.addEventListener("click", (e) => {
+        let t = e.target.closest("[data-act]");
+        if (t) act(t.dataset.act, t.dataset.id);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.matches("svg g[data-act]"))
+          act(e.target.dataset.act, e.target.dataset.id);
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "search") {
+          query = e.target.value;
+          scheduleSearch();
+        }
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "filter") {
+          filter = e.target.value;
+          searchOffset = 0;
+          results();
+        }
+        if (e.target.id === "domainFilter") {
+          domainFilter = e.target.value;
+          searchOffset = 0;
+          results();
+        }
+        if (e.target.id === "stateFilter") {
+          stateFilter = e.target.value;
+          searchOffset = 0;
+          results();
+        }
+      });
+      $("importFile").onchange = async (e) => {
+        try {
+          let file = e.target.files[0];
+          if (!file) return;
+          if (file.size > 20 * 1024 * 1024)
+            throw Error("Fichier trop volumineux");
+          let v = JSON.parse(await file.text());
+          if (
+            v.version !== 1 ||
+            !Array.isArray(v.entries) ||
+            !Array.isArray(v.focus)
+          )
+            throw Error("Format non reconnu");
+          let ids = new Set();
+          for (let x of v.entries) {
+            if (
+              !x ||
+              ![
+                "id",
+                "title",
+                "body",
+                "type",
+                "domain",
+                "state",
+                "source",
+                "next",
+                "created",
+                "updated",
+              ].every((k) => typeof x[k] === "string") ||
+              !Array.isArray(x.links) ||
+              !x.links.every((y) => typeof y === "string") ||
+              !types.includes(x.type) ||
+              !domains.includes(x.domain) ||
+              !states.includes(x.state) ||
+              ids.has(x.id)
+            )
+              throw Error("Entrée invalide");
+            ids.add(x.id);
+          }
+          if (
+            !confirm(
+              "Remplacer la mémoire actuelle par " +
+                v.entries.length +
+                " entrées ?",
+            )
+          )
+            return;
+          db = {
+            version: 1,
+            ...(Object.hasOwn(v,"profile") ? {profile: Vault.validateProfile(v.profile)} : {}),
+            entries: v.entries.map((x) => ({
+              ...x,
+              links: x.links.filter((y) => ids.has(y) && y !== x.id),
+            })),
+            focus: [
+              ...new Set(
+                v.focus.filter((id) =>
+                  v.entries.some((x) => x.id === id && x.type === "Projet"),
+                ),
+              ),
+            ].slice(0, 2),
+          };
+          save();
+          render();
+        } catch (err) {
+          alert("Import impossible : " + err.message);
+        } finally {
+          e.target.value = "";
+        }
+      };
+      function memoryPage() {
+        return (
+          head(
+            "Mémoire",
+            "Retrouve une idée, une preuve ou la prochaine action à entreprendre.",
+          ) +
+          `
+    <div class="toolbar memory-actions"><span class="tag">${db.entries.length} entrées dans ta mémoire</span><button data-act="documents">Importer des documents</button><button data-act="new" class="primary">Nouvelle entrée</button></div>
+    <div class="card search-panel">
+      <label for="search">Rechercher dans toute la mémoire</label>
+      <input id="search" type="search" autocomplete="off" placeholder="Ex. : autonomie numérique, preuve, expérience…" value="${esc(query)}" aria-describedby="searchHelp">
+      <p id="searchHelp" class="muted hint">Combine plusieurs mots. Les accents et les débuts de mots sont reconnus.</p>
+      <div class="filters"><div><label for="filter">Type</label><select id="filter">${opt(["Tous", ...types], filter)}</select></div><div><label for="domainFilter">Domaine</label><select id="domainFilter">${opt(["Tous", ...domains], domainFilter)}</select></div><div><label for="stateFilter">État / preuve</label><select id="stateFilter">${opt(["Tous", ...states], stateFilter)}</select></div></div>
+      <button data-act="resetsearch" class="subtle">Réinitialiser les filtres</button>
+    </div><p id="searchSummary" role="status" class="muted">Recherche dans le coffre local…</p><div id="results" aria-busy="true"></div><div id="pagination" class="toolbar"></div>`
+        );
+      }
+
+      function searchCard(e, excerpt) {
+        return `<article class="card search-card"><div class="row"><h2>${esc(e.title)}</h2>${button("Ouvrir", "edit", e.id)}</div>${tags(e)}<p class="item search-excerpt">${esc(excerpt || e.body.slice(0, 320))}</p><div class="result-meta">${noteLink(e)}${e.state!=="Archivé"?button("Interroger avec l’assistant","asknote",e.id):""}<small>Mis à jour le ${esc(e.updated)}</small>${e.source ? `<small class="source-line">Origine · ${esc(sourceLine(e))}</small>` : ""}</div></article>`;
+      }
+
+      async function results() {
+        const seq = ++searchSequence;
+        if (page !== "Mémoire" || !$("results")) return;
+        $("results").setAttribute("aria-busy", "true");
+        $("searchSummary").textContent = "Recherche dans le coffre local…";
+        $("pagination").innerHTML = "";
+        try {
+          await queue;
+          if (seq !== searchSequence || page !== "Mémoire") return;
+          if (blocked)
+            throw Error(
+              "La mémoire contient peut-être des changements non sauvegardés. Exporte ton JSON avant de recharger.",
+            );
+          const params = new URLSearchParams({
+            q: query,
+            limit: String(searchLimit),
+            offset: String(searchOffset),
+          });
+          for (const [key, value] of [
+            ["type", filter],
+            ["domain", domainFilter],
+            ["state", stateFilter],
+          ])
+            if (value !== "Tous") params.set(key, value);
+          const r = await api("search?" + params);
+          if (seq !== searchSequence || page !== "Mémoire") return;
+          if (r.revision !== revision)
+            throw Error(
+              "La mémoire a changé dans une autre fenêtre. Recharge la page pour consulter cette version.",
+            );
+          if (searchOffset > 0 && searchOffset >= r.total) {
+            searchOffset = r.total
+              ? Math.floor((r.total - 1) / searchLimit) * searchLimit
+              : 0;
+            return results();
+          }
+          $("searchSummary").textContent =
+            `${r.total} résultat${r.total === 1 ? "" : "s"}${query.trim() ? " pour « " + query.trim() + " »" : ""} · ${query.trim() ? "par pertinence" : "dans la mémoire"}`;
+          $("results").innerHTML =
+            r.results
+              .map((hit) => {
+                const e = entry(hit.id);
+                return e ? searchCard(e, hit.excerpt) : "";
+              })
+              .join("") ||
+            `<div class="card empty"><h2>Aucun résultat</h2><p class="muted">Essaie un mot plus court ou élargis les filtres.</p><button data-act="resetsearch">Effacer la recherche et les filtres</button></div>`;
+          $("pagination").innerHTML =
+            r.total > searchLimit
+              ? `${searchOffset ? button("← Précédents", "searchprev") : ""}<span class="muted">${searchOffset + 1}–${Math.min(searchOffset + searchLimit, r.total)} sur ${r.total}</span>${searchOffset + searchLimit < r.total ? button("Suivants →", "searchnext") : ""}`
+              : "";
+        } catch (e) {
+          if (seq !== searchSequence || page !== "Mémoire") return;
+          $("searchSummary").textContent = "Recherche indisponible";
+          $("results").innerHTML =
+            `<div class="card notice" role="alert">${esc(e.message)}</div>`;
+        } finally {
+          if (seq === searchSequence && page === "Mémoire" && $("results"))
+            $("results").setAttribute("aria-busy", "false");
+        }
+      }
+
+      function scheduleSearch() {
+        clearTimeout(searchTimer);
+        searchSequence++;
+        searchOffset = 0;
+        searchTimer = setTimeout(results, 220);
+      }
+
+      function importPage() {
+        const selected = documentBatch.documents.filter(
+          (d) => d.selected,
+        ).length;
+        return (
+          head(
+            "Importer des documents",
+            "Des lectures choisies deviennent des connaissances que tu peux relier et questionner.",
+          ) +
+          `
+    <div id="packShelf"></div>
+    ${documentMessage ? `<div class="card success" role="status">${esc(documentMessage)} <button data-act="page" data-id="Mémoire">Voir la mémoire</button></div>` : ""}
+    <div class="card import-intro">
+      <span class="eyebrow">1. CHOISIR</span><h2>Importer des fichiers locaux</h2>
+      <p class="muted">Vérifie le texte extrait avant de l’ajouter. Tes entrées existantes sont conservées.</p>
+      <div id="documentDrop" class="drop-zone">
+        <button data-act="pickdocuments" class="primary" ${documentLoading ? "disabled" : ""}>${documentLoading && !pdfPending ? "Lecture des documents…" : "Choisir des fichiers"}</button>
+        <p class="muted hint">ou dépose-les ici</p>
+        <small>TXT · Markdown · DOCX · CSV · TSV · JSONL · SRT · VTT · HTML<br>10 fichiers maximum, 2 Mio par fichier, 10 Mio au total.</small>
+      </div>
+      ${desktop ? `<div class="toolbar"><button data-act="pickpdf" ${documentLoading ? "disabled" : ""}>${pdfPending ? "Lecture du PDF…" : "Choisir un PDF"}</button>
+        <small>Extraction locale sur Mac · 16 Mio · 250 pages maximum · sans OCR</small></div>` : ""}
+      <p class="muted hint">Texte uniquement, jusqu’à 100 000 caractères par document. Les images et les scans sans texte ne sont pas pris en charge.</p>
+    </div>
+    ${documentBatch.errors.length ? `<div class="card notice" role="alert"><h2>Fichiers non préparés</h2><ul>${documentBatch.errors.map((e) => `<li><b>${esc(e.name)}</b> : ${esc(e.error)}</li>`).join("")}</ul></div>` : ""}
+    ${documentBatch.documents.length ? `<div class="import-review"><span class="eyebrow">2. VÉRIFIER</span><h2>Prévisualiser et sélectionner</h2><p class="muted">Un doublon de contenu est ignoré, même si le nom du fichier a changé. La source conserve le nom du document.</p>${documentBatch.documents.map((d, i) => `<article class="card document-preview"><div class="row"><label class="check-label" for="docCheck${i}"><input type="checkbox" id="docCheck${i}" data-doc-select="${i}" ${d.selected ? "checked" : ""} ${d.duplicate ? "disabled" : ""}><span>${esc(d.name)}</span></label><span class="tag ${d.duplicate ? "muted" : ""}">${d.duplicate ? "Doublon · ignoré" : d.characters.toLocaleString("fr-FR") + " caractères"}</span></div><label for="docTitle${i}">Titre de l’entrée</label><input id="docTitle${i}" data-doc-title="${i}" value="${esc(d.title)}" maxlength="160" ${d.duplicate ? "disabled" : ""}><details ${i === 0 ? "open" : ""}><summary>Voir le texte extrait</summary><pre class="document-text">${esc(d.text.slice(0, 5000))}</pre>${d.text.length > 5000 ? "<small>Aperçu limité aux 5 000 premiers caractères. Le texte complet sera importé.</small>" : ""}</details></article>`).join("")}</div><div class="card"><span class="eyebrow">3. AJOUTER</span><h2>Classer ces documents</h2><div class="filters"><div><label for="importType">Type d’entrée</label><select id="importType">${opt(types, documentType)}</select></div><div><label for="importDomain">Domaine</label><select id="importDomain">${opt(domains, documentDomain)}</select></div></div><p class="muted">Les nouvelles entrées auront l’état « À examiner ». Importer un document ne valide pas ses affirmations.</p><label class="private-line"><input id="importPrivate" type="checkbox" ${documentBatch.private?"checked":""}> Exclure ce lot du RAG, de Réflexion IA et de l’export Obsidian</label>
+      ${documentBatch.documents.filter(d=>/\.(md|markdown)$/i.test(d.name)).length>1?'<label class="private-line"><input id="importWiki" type="checkbox" '+(documentBatch.wiki?'checked':'')+'> Relier les [[notes]] Obsidian de ce lot par nom de fichier ou titre unique</label>':''}
+      <div class="toolbar"><button data-act="commitdocuments" id="commitDocuments" class="primary" ${!selected || documentLoading || blocked ? "disabled" : ""}>Ajouter ${selected} document${selected > 1 ? "s" : ""} à la mémoire</button><button data-act="resetdocuments">Annuler cet import</button></div><p id="importFeedback" role="status" class="notice">${esc(documentError)}</p></div>` : `<p role="status" class="muted">${documentLoading ? "Extraction locale en cours. Aucun document n’a encore été ajouté." : "L’aperçu ne modifie pas ta mémoire."}</p>`}`
+        );
+      }
+
+      function refreshImportSelection() {
+        const count = documentBatch.documents.filter((d) => d.selected).length;
+        if (!$("commitDocuments")) return;
+        $("commitDocuments").textContent =
+          `Ajouter ${count} document${count > 1 ? "s" : ""} à la mémoire`;
+        $("commitDocuments").disabled = !count || documentLoading || blocked;
+      }
+
+      function finishPDF(file, error) {
+        pdfPending = documentLoading = false;
+        if (file) return prepareDocuments([file]);
+        if (error) documentBatch.errors = [{name: "PDF", error}];
+        if (page === "Importer") render();
+      }
+
+      if (desktop) window.cortexPDF = (base64) => {
+        if (!pdfPending) return;
+        try {
+          if (typeof base64 !== "string" || base64.length > 1024 * 1024)
+            throw Error();
+          const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+          const result = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
+          if (result.cancel === true) return finishPDF();
+          if (typeof result.error === "string" && result.error)
+            return finishPDF(null, result.error);
+          if (typeof result.name !== "string" || !/\.pdf$/i.test(result.name) ||
+              typeof result.text !== "string") throw Error();
+          if (!result.text.trim()) return finishPDF(null, "Aucun texte extractible. Les scans nécessitent un OCR préalable.");
+          if (Array.from(result.text).length > 100000)
+            return finishPDF(null, "Le PDF dépasse la limite de 100 000 caractères.");
+          // Keep the PDF provenance while passing only plain text to the local importer.
+          const name = result.name.split(/[\\/]/).pop();
+          const stem = Array.from(name.slice(0, -4)).slice(0, 247).join("") || "Document";
+          return finishPDF(new File([result.text], stem + ".pdf.txt", {type:"text/plain"}));
+        } catch {
+          return finishPDF(null, "Réponse PDF invalide. Réessaie avec un autre fichier.");
+        }
+      };
+
+      async function prepareDocuments(files) {
+        if (documentLoading || importCommitting) return;
+        const list = [...files];
+        if (!list.length) return;
+        documentError = "";
+        documentMessage = "";
+        if (
+          list.length > 10 ||
+          list.reduce((n, f) => n + f.size, 0) > 10 * 1024 * 1024
+        ) {
+          documentBatch = {
+            documents: [],
+            errors: [
+              {
+                name: "Sélection",
+                error: "Choisis au maximum 10 fichiers et 10 Mio au total.",
+              },
+            ],
+          };
+          if (page === "Importer") render();
+          return;
+        }
+        documentLoading = true;
+        documentBatch = { documents: [], errors: [] };
+        if (page === "Importer") render();
+        try {
+          const prepared = [],
+            errors = [];
+          for (const file of list) {
+            if (/\.pdf$/i.test(file.name)) {
+              errors.push({
+                name: file.name,
+                error: desktop ? "Utilise « Choisir un PDF » pour extraire son texte sur Mac." : "L’import de PDF est disponible dans l’application Mac.",
+              });
+              continue;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+              errors.push({
+                name: file.name,
+                error: "Le fichier dépasse la limite de 2 Mio.",
+              });
+              continue;
+            }
+            const bytes = new Uint8Array(await file.arrayBuffer());
+            let binary = "";
+            for (let i = 0; i < bytes.length; i += 32768)
+              binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+            prepared.push({ name: file.name, content_base64: btoa(binary) });
+          }
+          await queue;
+          if (blocked)
+            throw Error(
+              "La sauvegarde est bloquée. Exporte tes changements puis recharge la page avant d’importer.",
+            );
+          const r = prepared.length
+            ? await api("documents/preview", { files: prepared })
+            : { documents: [], errors: [] };
+          documentBatch = {
+            documents: r.documents.map((d) => ({
+              ...d,
+              selected: !d.duplicate,
+            })),
+            errors: [...errors, ...r.errors],
+          };
+        } catch (e) {
+          documentBatch = {
+            documents: [],
+            errors: [{ name: "Import", error: e.message }],
+          };
+        } finally {
+          documentLoading = false;
+          if (page === "Importer") render();
+        }
+      }
+
+      async function commitDocuments() {
+        if (importCommitting || documentLoading || blocked) return;
+        const selected = documentBatch.documents
+          .filter((d) => d.selected)
+          .map(({ name, title, text, sha256 }) => ({
+            name,
+            title: title.trim(),
+            text,
+            sha256,
+          }));
+        if (!selected.length) return;
+        if (selected.some((d) => !d.title)) {
+          documentError = "Donne un titre à chaque document sélectionné.";
+          render();
+          return;
+        }
+        importCommitting = true;
+        $("main").inert = true;
+        document.querySelector("aside").inert = true;
+        $("commitDocuments").textContent = "Ajout en cours…";
+        documentError = "";
+        try {
+          await queue;
+          if (blocked)
+            throw Error(
+              "La sauvegarde est bloquée. Exporte tes changements puis recharge.",
+            );
+          status("Ajout des documents à la mémoire…");
+          const r = await api("documents/import", {
+            revision,
+            documents: selected,
+            domain: documentDomain,
+            type: documentType,
+            private: $("importPrivate").checked,
+            wikilinks: !!$("importWiki")?.checked,
+          });
+          db = r.data;
+          revision = r.revision;
+          documentMessage = `${r.imported} document${r.imported > 1 ? "s ajoutés" : " ajouté"} à la mémoire.${r.linked?" "+r.linked+" lien(s) importé(s).":""}${r.skipped ? " " + r.skipped + " doublon(s) ignoré(s)." : ""}`;
+          documentBatch = { documents: [], errors: [] };
+          status("Mémoire locale · révision " + revision);
+        } catch (e) {
+          documentError = e.message;
+          if (e.status === 409) {
+            blocked = true;
+            status(
+              "Mémoire modifiée ailleurs · exporte tes changements puis recharge.",
+            );
+          } else status("Import non confirmé · " + e.message);
+        } finally {
+          importCommitting = false;
+          $("main").inert = false;
+          document.querySelector("aside").inert = false;
+          render();
+        }
+      }
+
+      document.addEventListener("change", (e) => {
+        if (e.target.matches("[data-doc-select]")) {
+          documentBatch.documents[Number(e.target.dataset.docSelect)].selected =
+            e.target.checked;
+          refreshImportSelection();
+        }
+        if (e.target.id === "importPrivate") documentBatch.private = e.target.checked;
+        if (e.target.id === "importWiki") documentBatch.wiki = e.target.checked;
+        if (e.target.id === "importType") documentType = e.target.value;
+        if (e.target.id === "importDomain") documentDomain = e.target.value;
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.matches("[data-doc-title]"))
+          documentBatch.documents[Number(e.target.dataset.docTitle)].title =
+            e.target.value;
+      });
+      document.addEventListener("dragover", (e) => {
+        const zone = e.target.closest("#documentDrop");
+        if (zone) {
+          e.preventDefault();
+          zone.classList.add("dragging");
+        }
+      });
+      document.addEventListener("dragleave", (e) => {
+        const zone = e.target.closest("#documentDrop");
+        if (zone && !zone.contains(e.relatedTarget))
+          zone.classList.remove("dragging");
+      });
+      document.addEventListener("drop", (e) => {
+        const zone = e.target.closest("#documentDrop");
+        if (zone) {
+          e.preventDefault();
+          zone.classList.remove("dragging");
+          prepareDocuments(e.dataTransfer.files);
+        }
+      });
+      $("documentsFile").onchange = (e) => {
+        prepareDocuments(e.target.files);
+        e.target.value = "";
+      };
+
+
+      function libraryPanel(compact = false) {
+        if (!libraryData) return libraryMessage ? `<p class="notice" role="status">${esc(libraryMessage)}</p>` : '';
+        const known = new Set(db.entries.map(e => e.id));
+        const additions = libraryData.entries.filter(e => e.id.startsWith('x20-'));
+        if (!additions.length) return "";
+        const missing = additions.filter(e => !known.has(e.id)).length;
+        if (!missing && compact) return `<div class="library-note">${libraryMessage ? esc(libraryMessage) : db.entries.filter(e=>e.id.startsWith('x20-') && unchanged(e)).length + ' pistes proposées par IA'} · <button data-act="page" data-id="Références">Consulter les références →</button></div>`;
+        return `<div class="card library-panel"><div><h2>${missing ? 'Enrichir ta cartographie' : 'Corpus x20 installé'}</h2><p>${missing ? missing + ' nouvelles pistes sur l’IA locale, la sécurité, la résilience, le travail et la créativité. L’ajout conserve tes notes, leurs modifications et ton focus.' : 'Les pistes du corpus sont présentes. Tu peux modifier ou supprimer celles qui ne te sont pas utiles.'}</p><small>Ces pistes générées par IA restent à vérifier. Les lectures associées sont accessibles dans Références.</small>${libraryMessage ? `<p role="status" class="notice">${esc(libraryMessage)}</p>` : ''}</div>${missing ? `<button class="primary" data-act="enrichlibrary" ${blocked ? 'disabled' : ''}>Ajouter les ${missing} pistes</button>` : ''}</div>`;
+      }
+      async function addLibrary() {
+        if (importCommitting || blocked) return;
+        importCommitting = true;
+        $('main').inert = true;
+        document.querySelector('aside').inert = true;
+        try {
+          await queue;
+          if (blocked) throw Error('La sauvegarde est bloquée. Exporte tes changements puis recharge.');
+          status('Ajout des nouvelles pistes…');
+          const r = await api('library/import', {revision});
+          db = r.data; revision = r.revision;
+          libraryMessage = r.imported + ' pistes ajoutées. Tes notes existantes sont conservées.';
+          status('Mémoire locale · révision ' + revision);
+        } catch (e) {
+          libraryMessage = 'Ajout non confirmé : ' + e.message;
+          if (e.status === 409) blocked = true;
+          status(libraryMessage);
+        } finally {
+          importCommitting = false;
+          $('main').inert = false;
+          document.querySelector('aside').inert = false;
+          render();
+        }
+      }
+
+      const started=performance.now();
+      Promise.all([boot(),Rag.load()]).finally(()=>{
+        if(page==="Assistant IA" || page==="Carnet")render();
+        if(desktop)desktop.postMessage({mode:"ready"});
+        if(!blocked) communityWelcome();
+        setTimeout(()=>{$('splash').classList.add('done');setTimeout(()=>$('splash')?.remove(),450)},Math.max(0,1150-performance.now()+started));
+      });
+    </script>
+  </body>
+</html>

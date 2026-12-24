@@ -1,0 +1,96 @@
+/* Session controls, context inspector and two-generation comparison */
+#gateToast{position:fixed;bottom:22px;right:22px;max-width:85vw;padding:16px 21px;color:#b1f5df;background:#173334;border:1px solid #477f74;box-shadow:0 10px 24px #070d1580;border-radius:12px;z-index:2000;font-size:14px}
+.connectionHead,.contextTools,#compareHint,.pickActions,.inspectBar,.inspectBudget{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.connectionHead div{flex:1 1 270px;max-width:70ch}
+.connectionHead label{min-width:170px}
+.connections label{display:block;color:#a8bbce;font-size:13px;margin:0}
+.connections input,.connections select{margin-top:7px;min-width:0;font-size:14px}
+.connections input[readonly]{color:#8da2b3}
+.connectionList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin:18px 0}
+.connectionList>div{border-top:1px solid var(--line);display:grid;grid-template-columns:88px 87px minmax(0,1fr);align-items:end;gap:12px;padding:14px 0}
+.connectionList strong{align-self:center;font-size:14px;margin-top:22px}
+.authLocal{margin:12px 0 0}
+.authLocal summary,#profilePick summary,.rag .engineHelp summary{cursor:pointer;color:#aec4d6;font-size:13px}
+.authLocal input{margin:10px 0 6px}
+.authLocal small{display:block;max-width:65ch;color:#a2b7c8}
+.rag .providers{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.rag .rag-settings .endpoint{margin:10px 0 15px;letter-spacing:0;font-size:12px;color:#a3b8c8}
+.rag-settings .overline{margin-bottom:10px}
+.rag .engineHelp{margin-top:14px;overflow-wrap:anywhere}
+.rag .engineHelp summary{margin-top:8px;font-size:12px;color:var(--mint)}
+#modelMeta:not(:empty),#ragEngineInfo small{display:block;font-size:12px;line-height:1.55;color:#a6c8d8;margin-top:7px;overflow-wrap:anywhere}
+#profilePick{margin:0 0 17px;border-radius:10px;border:1px solid #334956;background:#14212c;padding:11px 14px}
+#profilePick summary{color:#c3d6e5}
+#profileCount{float:right;color:#9eb4c3;font-size:12px}
+#profileCount.shared,#pickStatus,.rag-answer .personalAlert{color:#ffd099}
+.pickBody p{font-size:13px;color:#aabece;margin-bottom:8px}
+.pickList{max-height:250px;overflow:auto;overscroll-behavior:contain}
+.pickList label{display:flex;gap:10px;padding:11px 9px;align-items:flex-start;border-radius:8px;cursor:pointer;margin:0;line-height:1.5;color:#aec2d1;overflow-wrap:anywhere}
+.pickList label:hover,.pickList label:has(input:checked){background:#213638}
+.pickList label input{width:17px;height:17px;flex:none;accent-color:var(--mint);margin:0}
+.pickList label b{display:block;color:#dfedea;font-size:13px;margin-bottom:3px}
+.pickActions button,#inspect,#compareHint button{padding:7px 10px;color:var(--mint);font-size:13px}
+.pickActions{margin-top:10px}
+#pickStatus:not(:empty){font-size:13px;margin-top:6px}
+#inspect{color:var(--mint);border-color:#35575a;background:#192f34}
+.contextTools{font-size:13px}
+#inspector{padding:0;width:min(760px,94vw);max-height:88vh;overflow:auto;background:#15212d;color:#e4edf5;border:1px solid #3a5261;border-radius:17px}
+.inspectBar{padding:21px 23px;position:sticky;top:0;background:#162733;border-bottom:1px solid #384954}
+.inspectBar h2{margin:5px 0 0}
+.inspectContent{padding:3px 23px 15px;overflow-wrap:anywhere}
+.inspectContent p,.inspectBudget{color:#aec2d3;font-size:14px;line-height:1.65}
+.inspectBudget{padding:13px 15px;border-radius:10px;background:#1a3538;color:#a6edd9}
+.inspectBudget.over{background:#342c28;color:#ffc898}
+.inspectContent h3{margin:20px 0 10px;font-size:16px}
+.inspectContent pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.58;font-size:13px;background:#101923;color:#cad9e6;border-radius:10px;padding:16px}
+#compareHint{margin:19px 0 0;padding:16px 19px;border-radius:12px;border:1px solid #414a70;background:linear-gradient(115deg,#22273e,#182332)}
+#compareHint div{flex:1 1 330px;overflow-wrap:anywhere}
+#compareHint b{font-size:15px;color:#d0c8ff}
+#compareHint span{display:block;font-size:13px;color:#b7c4d5;margin-top:6px;line-height:1.5}
+.compareGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.compareGrid .rag-answer:first-child .overline{color:#d0c8ff}
+.baselineText{margin:18px auto 28px;white-space:pre-wrap;font-size:16px;line-height:1.8}
+#ragOutput .rag-answer{overflow-wrap:anywhere;min-width:0}
+.rag .rag-answer .personalAlert{font-size:13px}
+.rag-answer .rag-actions{margin-top:15px}
+.rag-answer .rag-actions button{font-size:13px}
+#pinAnswer{color:var(--mint)}
+@media(max-width:1210px){.connectionList{grid-template-columns:1fr}}
+@media(max-width:960px){.compareGrid{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .connectionList>div{grid-template-columns:82px minmax(0,1fr);gap:8px}
+  .connectionList strong{grid-column:1/-1;margin:0 0 5px}
+  .connectionList input,.connectionHead select{font-size:13px}
+  #profileCount{float:none;display:block;margin:6px 0 0 16px}
+  #inspector .inspectBar{padding:14px}
+  .inspectBar .overline{font-size:10px}
+  .inspectContent{padding:3px 14px}
+  .inspectContent pre{font-size:12px}
+}
+
+.modelTop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;margin-top:3px}
+.modelTop label{margin:0}
+.rag #rememberModel{padding:3px 0;font-size:12px;border:0;background:none;color:var(--mint)}
+#rememberModel:hover{text-decoration:underline}
+#launchStudio .symbol{height:13px;width:13px}
+#ragPanel .rag-compose>label.overline{margin:0 0 11px}
+.rag .engineHelp summary{list-style-position:inside}
+
+
+/* Consistent disclosure markers and keyboard focus across WebKit and Chromium. */
+.rag summary,.persona summary,.authLocal summary{list-style:none}
+.rag summary::-webkit-details-marker,.persona summary::-webkit-details-marker,.authLocal summary::-webkit-details-marker{display:none}
+.rag summary:before,.persona summary:before,.authLocal summary:before{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);vertical-align:2px;margin:0 10px 0 2px}
+.rag details[open]>summary:before,.persona details[open]>summary:before,.authLocal[open]>summary:before{transform:rotate(45deg);vertical-align:4px}
+.rag select,.tune select{
+  appearance:none;-webkit-appearance:none;
+  background-color:#101a24;
+  background-image:linear-gradient(45deg,transparent 50%,#a2baca 51%),linear-gradient(135deg,#a2baca 50%,transparent 51%);
+  background-position:calc(100% - 17px) center,calc(100% - 12px) center;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+  padding-right:32px;
+  border:1px solid #30404e
+}
+.rag summary:focus-visible,.persona summary:focus-visible,.authLocal summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+

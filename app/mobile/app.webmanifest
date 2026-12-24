@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "CORTEX Mobile",
+  "short_name": "CORTEX",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#0b121a",
+  "theme_color": "#0b121a",
+  "display": "standalone",
+  "description": "Ma mémoire et mon IA locale, reliées à mon Mac."
+}
